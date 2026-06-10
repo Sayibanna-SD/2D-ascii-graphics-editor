@@ -1,0 +1,53 @@
+Project: 2D ASCII Graphics Editor in C
+=======================================
+
+Write a menu-driven 2D graphics editor program in C language with the following requirements:
+
+1. CANVAS
+   - Use a 2D array of characters of size 30 rows x 80 columns
+   - Fill the entire background with underscore character '_'
+   - All shape outlines must be drawn using asterisk character '*'
+   - Display the canvas automatically after every add or delete operation
+
+2. SHAPES TO DRAW
+   Implement functions to draw the following shapes:
+   - Circle    : using Bresenham circle algorithm (centre x,y and radius)
+   - Rectangle : using four lines joined at corners (top-left and bottom-right points)
+   - Line      : using Bresenham line algorithm (start point and end point)
+   - Triangle  : using three lines connecting three vertex points
+
+3. OBJECT MANAGEMENT
+   - Store all added shapes in an object list (maximum 50 objects)
+   - Each object stores: type, coordinates, and radius (for circle)
+   - Add objects to the picture via menu
+   - Delete any object by its number; remaining shapes redraw correctly
+   - List all current objects with their parameters
+   - Clear all objects and reset canvas to background
+
+4. INPUT VALIDATION
+   - Column input must be in range 0 to 79
+   - Row input must be in range 0 to 29
+   - Radius must be greater than 0
+   - Show error and re-prompt if input is out of range
+
+5. MENU OPTIONS
+   1. Display picture
+   2. Add circle
+   3. Add rectangle
+   4. Add line
+   5. Add triangle
+   6. List objects
+   7. Delete object
+   8. Clear all
+   0. Quit
+
+6. ALGORITHM REQUIREMENTS
+   - Line  : Bresenham algorithm, step row-by-row on steep segments,
+             step col-by-col on shallow segments (no gaps on any angle)
+   - Circle: Bresenham circle with error initialised to 1-radius
+             (smooth outline, no gaps at top/bottom/left/right poles)
+
+7. CODE STYLE
+   - Write clean C code using only stdio.h, stdlib.h, string.h
+   - Keep comments minimal and only where logic needs explanation
+   - No version history or fix notes in comments
